@@ -1,12 +1,13 @@
 -- H2 测试数据库初始化脚本
 DROP TABLE IF EXISTS operation_log;
+DROP TABLE IF EXISTS message;
 DROP TABLE IF EXISTS wishlist;
 DROP TABLE IF EXISTS order_record;
 DROP TABLE IF EXISTS dish;
 DROP TABLE IF EXISTS category;
-DROP TABLE IF EXISTS user;
+DROP TABLE IF EXISTS "user";
 
-CREATE TABLE user (
+CREATE TABLE "user" (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     username VARCHAR(50) NOT NULL UNIQUE,
     password VARCHAR(100) NOT NULL,
@@ -76,10 +77,21 @@ CREATE TABLE operation_log (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- 测试数据
-INSERT INTO user (username, password, nickname, role) VALUES 
-('admin', 'admin123', '管理员', 1),
-('girlfriend', 'love123', '小可爱', 0);
+CREATE TABLE message (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    user_id BIGINT NOT NULL,
+    content TEXT NOT NULL,
+    mood VARCHAR(20),
+    is_read TINYINT NOT NULL DEFAULT 0,
+    status TINYINT NOT NULL DEFAULT 1,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 测试数据 (密码使用BCrypt加密: admin123 -> $2a$10$b1JNtUEE5rnTtp7JkDQe/.EOGoADUrMLtZDk8BBBLfYLJulKslLGu, love123 -> $2a$10$.vE5mt24G7/AD6FC5PJpze0qGik17utSBioCeblynpoI2SOY1No52)
+INSERT INTO "user" (username, password, nickname, role) VALUES 
+('admin', '$2a$10$b1JNtUEE5rnTtp7JkDQe/.EOGoADUrMLtZDk8BBBLfYLJulKslLGu', '管理员', 1),
+('girlfriend', '$2a$10$.vE5mt24G7/AD6FC5PJpze0qGik17utSBioCeblynpoI2SOY1No52', '小可爱', 0);
 
 INSERT INTO category (name, icon, sort_order) VALUES 
 ('早餐', 'sunrise', 1),
@@ -90,3 +102,8 @@ INSERT INTO dish (category_id, name, description, difficulty, cook_time) VALUES
 (1, '爱心煎蛋', '金黄酥脆的煎蛋', 1, 10),
 (2, '番茄炒蛋', '经典家常菜', 2, 20),
 (3, '红烧排骨', '软烂入味', 4, 60);
+
+INSERT INTO message (user_id, content, mood, is_read) VALUES 
+(2, '亲爱的，今天的菜好好吃！', 'love', 1),
+(1, '宝贝喜欢就好~', 'happy', 0),
+(2, '明天想吃清淡一点的', 'normal', 0);

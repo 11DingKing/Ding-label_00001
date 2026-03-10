@@ -10,17 +10,19 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @Tag(name = "菜品管理", description = "菜品的增删改查、随机推荐")
 @RestController
 @RequestMapping("/api/dish")
-@RequiredArgsConstructor
 public class DishController {
     
     private final DishService dishService;
+    
+    public DishController(DishService dishService) {
+        this.dishService = dishService;
+    }
     
     @Operation(summary = "分页查询菜品列表")
     @GetMapping("/list")

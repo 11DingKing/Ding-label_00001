@@ -4,9 +4,9 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.menu.entity.OperationLog;
 import com.menu.mapper.OperationLogMapper;
 import jakarta.servlet.http.HttpServletRequest;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.aspectj.lang.ProceedingJoinPoint;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Pointcut;
@@ -14,14 +14,18 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 
-@Slf4j
 @Aspect
 @Component
-@RequiredArgsConstructor
 public class LogAspect {
     
+    private static final Logger log = LoggerFactory.getLogger(LogAspect.class);
     private final OperationLogMapper operationLogMapper;
     private final ObjectMapper objectMapper;
+    
+    public LogAspect(OperationLogMapper operationLogMapper, ObjectMapper objectMapper) {
+        this.operationLogMapper = operationLogMapper;
+        this.objectMapper = objectMapper;
+    }
     
     @Pointcut("execution(* com.menu.controller.*.*(..))")
     public void controllerPointcut() {}

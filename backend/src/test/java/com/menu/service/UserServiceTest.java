@@ -60,7 +60,7 @@ class UserServiceTest {
         Result<LoginVO> result = userService.login(dto);
 
         assertEquals(500, result.getCode());
-        assertEquals("用户不存在", result.getMessage());
+        assertEquals("用户名或密码错误", result.getMessage());
     }
 
     @Test
@@ -73,7 +73,7 @@ class UserServiceTest {
         Result<LoginVO> result = userService.login(dto);
 
         assertEquals(500, result.getCode());
-        assertEquals("密码错误", result.getMessage());
+        assertEquals("用户名或密码错误", result.getMessage());
     }
 
     @Test

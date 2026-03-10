@@ -6,17 +6,20 @@ import com.menu.entity.Wishlist;
 import com.menu.enums.WishlistStatus;
 import com.menu.exception.BusinessException;
 import com.menu.mapper.WishlistMapper;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import java.util.List;
 
-@Slf4j
 @Service
-@RequiredArgsConstructor
 public class WishlistService {
     
+    private static final Logger log = LoggerFactory.getLogger(WishlistService.class);
     private final WishlistMapper wishlistMapper;
+    
+    public WishlistService(WishlistMapper wishlistMapper) {
+        this.wishlistMapper = wishlistMapper;
+    }
     
     public List<Wishlist> list(Long userId) {
         log.debug("查询用户心愿列表: userId={}", userId);

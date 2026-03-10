@@ -11,20 +11,24 @@ import com.menu.enums.OrderStatus;
 import com.menu.exception.BusinessException;
 import com.menu.mapper.OrderRecordMapper;
 import com.menu.vo.StatsVO;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDate;
 import java.util.List;
 
-@Slf4j
 @Service
-@RequiredArgsConstructor
 public class OrderService {
     
+    private static final Logger log = LoggerFactory.getLogger(OrderService.class);
     private final OrderRecordMapper orderRecordMapper;
     private final DishService dishService;
+    
+    public OrderService(OrderRecordMapper orderRecordMapper, DishService dishService) {
+        this.orderRecordMapper = orderRecordMapper;
+        this.dishService = dishService;
+    }
     
     /** 允许补点的最大天数（过去） */
     private static final int MAX_PAST_DAYS = 3;

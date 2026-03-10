@@ -5,18 +5,21 @@ import com.menu.dto.CategoryDTO;
 import com.menu.entity.Category;
 import com.menu.exception.BusinessException;
 import com.menu.mapper.CategoryMapper;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 import java.util.List;
 
-@Slf4j
 @Service
-@RequiredArgsConstructor
 public class CategoryService {
     
     private final CategoryMapper categoryMapper;
+    private static final Logger log = LoggerFactory.getLogger(CategoryService.class);
+    
+    public CategoryService(CategoryMapper categoryMapper) {
+        this.categoryMapper = categoryMapper;
+    }
     
     public List<Category> list() {
         log.debug("查询启用的分类列表");

@@ -84,6 +84,22 @@ CREATE TABLE `wishlist` (
     KEY `idx_user_id` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='心愿单表';
 
+-- 情侣留言表
+DROP TABLE IF EXISTS `message`;
+CREATE TABLE `message` (
+    `id` BIGINT NOT NULL AUTO_INCREMENT COMMENT '留言ID',
+    `user_id` BIGINT NOT NULL COMMENT '发送用户ID',
+    `content` TEXT NOT NULL COMMENT '留言内容',
+    `mood` VARCHAR(20) DEFAULT NULL COMMENT '心情：happy/sad/love/normal',
+    `is_read` TINYINT NOT NULL DEFAULT 0 COMMENT '是否已读：0-未读 1-已读',
+    `status` TINYINT NOT NULL DEFAULT 1 COMMENT '状态：0-删除 1-正常',
+    `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    PRIMARY KEY (`id`),
+    KEY `idx_user_id` (`user_id`),
+    KEY `idx_created_at` (`created_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='情侣留言表';
+
 -- 操作日志表
 DROP TABLE IF EXISTS `operation_log`;
 CREATE TABLE `operation_log` (
@@ -218,3 +234,13 @@ INSERT INTO `wishlist` (`user_id`, `dish_name`, `description`, `status`) VALUES
 (2, '芝士焗饭', '好久没吃芝士焗饭了，想念那个拉丝的感觉', 0),
 (2, '麻辣香锅', '想吃麻辣香锅，多放藕片和土豆', 1),
 (2, '烤鱼', '想吃万州烤鱼，要麻辣味的', 0);
+
+-- 情侣留言示例数据
+INSERT INTO `message` (`user_id`, `content`, `mood`, `is_read`) VALUES
+(2, '亲爱的，今天的可乐鸡翅好好吃哦~ 谢谢你为我做的一切！', 'love', 1),
+(1, '宝贝，看到你吃得开心我就满足了。明天想吃什么呀？', 'happy', 1),
+(2, '明天想吃清淡一点的，最近有点上火呢', 'normal', 1),
+(1, '好的，那明天给你做清蒸鲈鱼和蒜蓉西兰花，再炖个银耳汤', 'love', 1),
+(2, '你真好！爱你么么哒~', 'love', 0),
+(1, '今天工作好累啊，但是一想到回家能看到你，就充满动力了', 'normal', 0),
+(2, '辛苦啦亲爱的，晚上给你按摩放松一下~', 'love', 0);

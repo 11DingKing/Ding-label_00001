@@ -1,11 +1,8 @@
 package com.menu.enums;
 
-import lombok.Getter;
-
 /**
  * 心愿单状态枚举
  */
-@Getter
 public enum WishlistStatus {
     PENDING(0, "待添加"),
     ADDED(1, "已添加");
@@ -16,6 +13,14 @@ public enum WishlistStatus {
     WishlistStatus(int code, String desc) {
         this.code = code;
         this.desc = desc;
+    }
+
+    public int getCode() {
+        return code;
+    }
+
+    public String getDesc() {
+        return desc;
     }
 
     public static WishlistStatus fromCode(int code) {

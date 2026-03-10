@@ -7,19 +7,24 @@ import com.menu.dto.LoginDTO;
 import com.menu.entity.User;
 import com.menu.mapper.UserMapper;
 import com.menu.vo.LoginVO;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
-@Slf4j
 @Service
-@RequiredArgsConstructor
 public class UserService {
     
+    private static final Logger log = LoggerFactory.getLogger(UserService.class);
     private final UserMapper userMapper;
     private final JwtUtil jwtUtil;
     private final BCryptPasswordEncoder passwordEncoder;
+    
+    public UserService(UserMapper userMapper, JwtUtil jwtUtil, BCryptPasswordEncoder passwordEncoder) {
+        this.userMapper = userMapper;
+        this.jwtUtil = jwtUtil;
+        this.passwordEncoder = passwordEncoder;
+    }
     
     public Result<LoginVO> login(LoginDTO dto) {
         log.info("用户尝试登录: {}", dto.getUsername());

@@ -12,17 +12,19 @@ import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @Tag(name = "订单管理", description = "点餐记录的增删改查、统计")
 @RestController
 @RequestMapping("/api/order")
-@RequiredArgsConstructor
 public class OrderController {
     
     private final OrderService orderService;
+    
+    public OrderController(OrderService orderService) {
+        this.orderService = orderService;
+    }
     
     @AdminRequired
     @Operation(summary = "分页查询订单列表", description = "管理员可查看所有订单")

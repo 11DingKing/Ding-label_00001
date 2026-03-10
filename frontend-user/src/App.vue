@@ -18,6 +18,10 @@
         <span class="icon">💝</span>
         <span class="text">心愿</span>
       </router-link>
+      <router-link to="/message" class="tab-item" :class="{ active: route.path === '/message' }">
+        <span class="icon">💌</span>
+        <span class="text">留言</span>
+      </router-link>
     </nav>
   </div>
 </template>
