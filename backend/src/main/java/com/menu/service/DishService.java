@@ -8,18 +8,21 @@ import com.menu.dto.DishDTO;
 import com.menu.entity.Dish;
 import com.menu.exception.BusinessException;
 import com.menu.mapper.DishMapper;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 import java.util.List;
 
-@Slf4j
 @Service
-@RequiredArgsConstructor
 public class DishService {
     
+    private static final Logger log = LoggerFactory.getLogger(DishService.class);
     private final DishMapper dishMapper;
+    
+    public DishService(DishMapper dishMapper) {
+        this.dishMapper = dishMapper;
+    }
     
     public PageResult<Dish> page(int current, int size, Long categoryId, String keyword) {
         log.debug("分页查询菜品: current={}, size={}, categoryId={}, keyword={}", current, size, categoryId, keyword);

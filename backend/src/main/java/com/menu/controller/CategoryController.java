@@ -9,17 +9,19 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @Tag(name = "分类管理", description = "菜品分类的增删改查")
 @RestController
 @RequestMapping("/api/category")
-@RequiredArgsConstructor
 public class CategoryController {
     
     private final CategoryService categoryService;
+    
+    public CategoryController(CategoryService categoryService) {
+        this.categoryService = categoryService;
+    }
     
     @Operation(summary = "获取启用的分类列表")
     @GetMapping("/list")

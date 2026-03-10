@@ -10,17 +10,19 @@ import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @Tag(name = "心愿清单", description = "心愿的增删改查")
 @RestController
 @RequestMapping("/api/wishlist")
-@RequiredArgsConstructor
 public class WishlistController {
     
     private final WishlistService wishlistService;
+    
+    public WishlistController(WishlistService wishlistService) {
+        this.wishlistService = wishlistService;
+    }
     
     @Operation(summary = "获取心愿列表", description = "管理员查看全部，用户只看自己的")
     @GetMapping("/list")

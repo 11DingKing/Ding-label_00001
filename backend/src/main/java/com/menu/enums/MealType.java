@@ -1,11 +1,8 @@
 package com.menu.enums;
 
-import lombok.Getter;
-
 /**
  * 餐次类型枚举
  */
-@Getter
 public enum MealType {
     BREAKFAST("breakfast", "早餐"),
     LUNCH("lunch", "午餐"),
@@ -19,6 +16,9 @@ public enum MealType {
         this.code = code;
         this.desc = desc;
     }
+    
+    public String getCode() { return code; }
+    public String getDesc() { return desc; }
 
     public static MealType fromCode(String code) {
         for (MealType type : values()) {

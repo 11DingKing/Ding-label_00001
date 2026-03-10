@@ -26,6 +26,11 @@ const routes = [
     path: '/wishlist',
     name: 'Wishlist',
     component: () => import('../views/Wishlist.vue')
+  },
+  {
+    path: '/message',
+    name: 'Message',
+    component: () => import('../views/Message.vue')
   }
 ]
 

@@ -1,11 +1,8 @@
 package com.menu.enums;
 
-import lombok.Getter;
-
 /**
  * 点餐记录状态枚举
  */
-@Getter
 public enum OrderStatus {
     PENDING(0, "待做"),
     COMPLETED(1, "已做"),
@@ -18,6 +15,9 @@ public enum OrderStatus {
         this.code = code;
         this.desc = desc;
     }
+    
+    public int getCode() { return code; }
+    public String getDesc() { return desc; }
 
     public static OrderStatus fromCode(int code) {
         for (OrderStatus status : values()) {
