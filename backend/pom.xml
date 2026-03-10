@@ -24,6 +24,7 @@
         <mybatis-plus.version>3.5.5</mybatis-plus.version>
         <jjwt.version>0.12.3</jjwt.version>
         <springdoc.version>2.3.0</springdoc.version>
+        <lombok.version>1.18.32</lombok.version>
     </properties>
     
     <dependencies>
