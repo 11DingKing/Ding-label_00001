@@ -101,6 +101,28 @@ CREATE TABLE `operation_log` (
     KEY `idx_created_at` (`created_at`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='操作日志表';
 
+-- 情侣留言表
+DROP TABLE IF EXISTS `message`;
+CREATE TABLE `message` (
+    `id` BIGINT NOT NULL AUTO_INCREMENT COMMENT '留言ID',
+    `user_id` BIGINT NOT NULL COMMENT '用户ID',
+    `content` VARCHAR(500) NOT NULL COMMENT '留言内容',
+    `sender` VARCHAR(50) NOT NULL COMMENT '发送者昵称',
+    `mood` VARCHAR(20) DEFAULT 'normal' COMMENT '心情标签：happy/sweet/love/sad/normal',
+    `is_read` TINYINT NOT NULL DEFAULT 0 COMMENT '是否已读：0-未读 1-已读',
+    `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    PRIMARY KEY (`id`),
+    KEY `idx_user_id` (`user_id`),
+    KEY `idx_created_at` (`created_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='情侣留言表';
+
+-- 留言示例数据
+INSERT INTO `message` (`user_id`, `content`, `sender`, `mood`, `is_read`) VALUES
+(2, '今天的可乐鸡翅好好吃！😋 老公最棒了！', '小可爱', 'happy', 1),
+(1, '宝宝明天想吃什么呀？我提前准备食材~', '男朋友', 'sweet', 0),
+(2, '明天想吃番茄炒蛋！要甜甜的那种~ 爱你哟❤️', '小可爱', 'love', 0);
+
 -- ============================================
 -- 初始化数据 - 真实中文数据
 -- ============================================

@@ -76,6 +76,17 @@ CREATE TABLE operation_log (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
+CREATE TABLE message (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    user_id BIGINT NOT NULL,
+    content VARCHAR(500) NOT NULL,
+    sender VARCHAR(50) NOT NULL,
+    mood VARCHAR(20) DEFAULT 'normal',
+    is_read TINYINT NOT NULL DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
 -- 测试数据
 INSERT INTO user (username, password, nickname, role) VALUES 
 ('admin', 'admin123', '管理员', 1),
